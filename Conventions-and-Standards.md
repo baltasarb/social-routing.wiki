@@ -6,7 +6,7 @@
 
 ## Markdown
 
-### File naming convention
+### File naming
 
-Good: 'file-name.md'.
-Bad: 'fileName.md'.
+Wiki files should be named:
+`File-Name.md`.

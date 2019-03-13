@@ -35,7 +35,6 @@ Options:
 Options considered:
 
 * NodeJs 
-    * Express
 * JVM
     * Java
         * Gradle
