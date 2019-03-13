@@ -11,10 +11,30 @@ The choice of the project's technologies plays an important part on the speed an
 
 ## Client Application
 
-Options:
+There are plenty of programming languages supported by the Android platform to build an android application and each one has individual strengths and weaknesses. Only some languages look interesting and those that were taken into consideration were:
 * Java
 * Kotlin
-* Android target and compile version
+
+### Java
+It is an object oriented language and is one of the most popular programming languages, which makes it more likely to be understood by other developers.
+This language is the most popular option when it comes to develop android applications and is also the official language of the Android platform, meaning it is the one that has the most support from google. 
+
+#### Advantages
+* A lot of support in the form of documentation.
+* Robust language.
+
+### Kotlin
+It is a object oriented programming language and is getting more and more used nowadays. Described as a general purpose language, Kotlin introduces functional
+features to support interoperability and intelligibility and was born out of the aspiration for heightened productivity. 
+The goal was to improve the coding experience in a way that was practical and effectual. Kotlin is entirely compatible with Java and was specifically designed to improve existing Java models by offering solutions to API design deficiencies.
+
+#### Advantages
+* Inherently lightweight, clean and less verbose.
+* Fixes a series of issues that Java suffers.
+
+### Google Play's target API level requirement
+Every new Android version introduces changes that bring significant security and performance improvements – and enhance the user experience of Android overall. Some of these changes only apply to apps that explicitly declare support through their target SdkVersion manifest attribute (also known as the target API level). Configuring an app to target a recent API level ensures that users can benefit from these improvements, while still allowing it to run on older Android versions. Targeting a recent API level also allows your app to take advantage of the platform's latest features to the delight of your users.
+
 
 ## Service
 
@@ -71,7 +91,19 @@ We decided to work within the `JVM` environment. Next is which programming langu
 
 
 ## References
-
+* Java vs Kotlin (Client Side Application)
+    * https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html
+    * https://kotlinlang.org/docs/reference/comparison-to-java.html
+    * https://www.androidauthority.com/develop-android-apps-languages-learn-391008/
+    * https://clearbridgemobile.com/java-vs-kotlin-which-is-the-better-option-for-android-app-development/
 * Document based database vs Relational Databases:
     * https://developer.couchbase.com/documentation/server/3.x/developer/dev-guide-3.0/compare-docs-vs-relational.html
     * https://medium.com/xplenty-blog/the-sql-vs-nosql-difference-mysql-vs-mongodb-32c9980e67b2
+* NodeJs vs JVM (Server Side)
+    * https://nodejs.org/en/docs/guides/blocking-vs-non-blocking/
+    * https://nodejs.org/en/docs/guides/event-loop-timers-and-nexttick/
+    * https://docs.oracle.com/javase/tutorial/essential/concurrency/
+
+
+
+
