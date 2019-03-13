@@ -1,4 +1,4 @@
-# Choice of Technologies
+# 1. Choice of Technologies
 
 The choice of the project's technologies plays an important part on the speed and ease of development, and as such these are the reasons some were chosen in detriment of others.
 
@@ -96,7 +96,7 @@ We decided to work within the `JVM` environment. Next is which programming langu
     * https://kotlinlang.org/docs/reference/comparison-to-java.html
     * https://www.androidauthority.com/develop-android-apps-languages-learn-391008/
     * https://clearbridgemobile.com/java-vs-kotlin-which-is-the-better-option-for-android-app-development/
-* Document based database vs Relational Databases:
+* Document based database vs Relational Databases (Server Side):
     * https://developer.couchbase.com/documentation/server/3.x/developer/dev-guide-3.0/compare-docs-vs-relational.html
     * https://medium.com/xplenty-blog/the-sql-vs-nosql-difference-mysql-vs-mongodb-32c9980e67b2
 * NodeJs vs JVM (Server Side)
