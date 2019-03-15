@@ -1,5 +1,6 @@
 # Table of Contents
 * [Meeting 1, 8th of March](#meeting-1,-8th-of-march)
+    * [Proposal Structure](#proposal-structure)
 * [Meeting 2, 15th of March](#meeting-2,-15th-of-march)
    * [Route Characterization](#route-characterization)
     * [Route Storage](#route-storage)
@@ -7,6 +8,15 @@
     * [Project production](#project-production)
 
 # Meeting 1, 8th of March
+
+## Topics
+* [Proposal Structure](#proposal-structure)
+
+### Proposal Structure
+* Introduction reformatting
+* The project structure should be called System Structure and the image should be updated.
+* How the timeline should be initiated
+* Generalize the project's idea instead of specifying functionalities (at this time).
 
 # Meeting 2, 15th of March
 
