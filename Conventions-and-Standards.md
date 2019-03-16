@@ -13,6 +13,7 @@ Wiki files should be named:
 
 ## PostgreSQL
 
+* Discussion of the topic on stackoverflow [here](https://stackoverflow.com/questions/4702728/relational-table-naming-convention/4703155#4703155).
 * Keywords all in uppercase.
     * Correct: `SELECT`, `DROP`;
     * Incorrect: `select`, `Drop`;

@@ -27,7 +27,12 @@ The chosen DBMS was `PostgreSQL` due to the possibility of distance and route ca
 * `Save`
 
 #### Create Script
-* Right click the database or the schema and click `Create Script`
+* Right click the database or the schema and click `Create Script`. This is used on database creation.
+
+### Create a Query
+* Right click the database or schema and left click `Query Tool`.
+* To save a query insert the name of the file in the path after the path is decided.
+* Every file <b>must</b> have the extension `.sql`. 
 
 # Service
 
