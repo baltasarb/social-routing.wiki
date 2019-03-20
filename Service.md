@@ -2,6 +2,12 @@
 * [Service Structure](#service-structure)
 * [DBMS](#dbms)
 * [Server](#server)
+* [ToDO](#todo)
+
+# ToDo
+* Exception handling
+* Hypermedia
+* Unit tests
 
 # Service Structure
 
