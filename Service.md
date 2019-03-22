@@ -24,6 +24,36 @@ The main schema is `SocialRouting`.
 
 # Server 
 
+### Hibernate
+Collections returning empty on collection inside entity
+
+When trying to `findAllRoutes` the hibernate session closes before the the points are retrieved in a lazy fashion. Should the session be reopened explicitly ?
+
+Hibernate5Module used to help converting the object correctly.
+
+``orphanRemoval`` is an entirely ORM-specific thing. It marks "child" entity to be removed when it's no longer referenced from the "parent" entity, e.g. when you remove the child entity from the corresponding collection of the parent entity.
+
+```kotlin
+ val module = Hibernate5Module()
+        module.disable(Hibernate5Module.Feature.USE_TRANSIENT_ANNOTATION)
+        module.enable(Hibernate5Module.Feature.FORCE_LAZY_LOADING)
+        return module
+```
+
+```kotlin
+@Entity
+@Table(name = "Route")
+data class Route(
+        @Id @Column(name = "Name")
+        val name: String,
+
+        @OneToMany(cascade = [CascadeType.ALL], fetch = FetchType.LAZY)
+        @JoinColumn(name = "RouteName", referencedColumnName = "Name", nullable = false)
+        val points : Set<Point>
+)
+```
+
+
 ### RestController and Controller
 
 The @RestController annotation was introduced in Spring 4.0 to simplify the creation of RESTful web services. It’s a convenience annotation that combines @Controller and @ResponseBody – which eliminates the need to annotate every request handling method of the controller class with the @ResponseBody annotation.

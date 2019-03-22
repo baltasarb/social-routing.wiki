@@ -48,3 +48,34 @@
 
 ### Chosen Technologies
 * Confirmed except DBMS if a better solution (instead of PostgreSQL) is found.
+
+# Meeting 3, 22nd of March
+
+## Topics
+* [Hibernate and JPA](#hypernate-and-jpa)
+* [ER Diagram](#er-diagram)
+* [Hypermedia API](#hypermedia-api) 
+* [Github Issues](#github-issues)
+* [ToDO](#todo)
+
+### Hibernate and JPA  
+Too much work for little gain, SQL queries are not as controllable as required which is a disadvantage. `JDBI` suggested as an alternative.
+
+### ER Diagram
+
+To be changed. A switch from a 'pure' relational database to hybrid database should occur. PostgreSQL contains documental features: `PostgreSQL JSON`. 
+
+### Hypermedia API
+
+Not necessary to implement it, a simpler form of media should suffice due to the private nature of the API.
+
+### Github Issues
+
+Use at will but with caution, maximum 10 per week. Less than that desired.
+
+### ToDo
+
+* Study JDBI and implement the server in a minimalistic to test.
+* Improve the `ER Diagram` with the new considerations.
+* Think of a media form to export the data from the server. Consider always input and output model entities, never expose an entity as is.
+
