@@ -79,3 +79,9 @@ Use at will but with caution, maximum 10 per week. Less than that desired.
 * Improve the `ER Diagram` with the new considerations.
 * Think of a media form to export the data from the server. Consider always input and output model entities, never expose an entity as is.
 
+
+# Meeting 4, 29th of March
+
+## Topics
+* Swipe on route suggested (right to accept left to decline)
+* Screens (Search, Route Creation, User Profile, Live tracking)
