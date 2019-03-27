@@ -2,6 +2,7 @@
 * [Service Structure](#service-structure)
 * [DBMS](#dbms)
 * [Server](#server)
+* [API](#api)
 * [ToDO](#todo)
 
 # ToDo
@@ -24,147 +25,128 @@ The main schema is `SocialRouting`.
 
 # Server 
 
-### Hibernate
-Collections returning empty on collection inside entity
-
-When trying to `findAllRoutes` the hibernate session closes before the the points are retrieved in a lazy fashion. Should the session be reopened explicitly ?
-
-Hibernate5Module used to help converting the object correctly.
-
-``orphanRemoval`` is an entirely ORM-specific thing. It marks "child" entity to be removed when it's no longer referenced from the "parent" entity, e.g. when you remove the child entity from the corresponding collection of the parent entity.
-
-```kotlin
- val module = Hibernate5Module()
-        module.disable(Hibernate5Module.Feature.USE_TRANSIENT_ANNOTATION)
-        module.enable(Hibernate5Module.Feature.FORCE_LAZY_LOADING)
-        return module
-```
-
-```kotlin
-@Entity
-@Table(name = "Route")
-data class Route(
-        @Id @Column(name = "Name")
-        val name: String,
-
-        @OneToMany(cascade = [CascadeType.ALL], fetch = FetchType.LAZY)
-        @JoinColumn(name = "RouteName", referencedColumnName = "Name", nullable = false)
-        val points : Set<Point>
-)
-```
-
-
 ### RestController and Controller
 
 The @RestController annotation was introduced in Spring 4.0 to simplify the creation of RESTful web services. It’s a convenience annotation that combines @Controller and @ResponseBody – which eliminates the need to annotate every request handling method of the controller class with the @ResponseBody annotation.
 
-##  API
+#  API
 
-The API exposes the server functionality to the client. 
+The API exposes the server functionality to the client application. 
 
 * [Methods](#methods)
-* [Hypermedia](#hypermedia)
+* [Resources](#resources)
 
-### Methods
+## ToDo
+* Exceptions
+* Http responses
+* Pagination
+* Model to Output model conversion
+* SQL connection 
+* Tests
+* SQL queries on separated folder
+
+## Methods
 
 * [Get](#get)
-* Post
-* Put
-* Delete
+* [Post](#post)
+* [Put](#put)
+* [Delete](#delete)
 
-#### Get
+### Get
 
-The method get should return a resource from the server.
+Used to retrieve a resource which contains a person, route or collection of routes.
 
-### Hypermedia
+### Person
 
-#### Siren Sample
+`url`: `http://host:port/api.sr/persons/{personIdentifier}`
+
+
 ```json
 {
-  "class": [ "order" ],
-  "properties": { 
-      "orderNumber": 42, 
-      "itemCount": 3,
-      "status": "pending"
-  },
-  "entities": [
-    { 
-      "class": [ "items", "collection" ], 
-      "rel": [ "http://x.io/rels/order-items" ], 
-      "href": "http://api.x.io/orders/42/items"
-    },
+  "identifier": "string",
+  "rating" : "double",
+  "name": "string",
+  "created_routes": "http://host:portname/api.sr/persons/{personIdentifier}/createdRoutes?page=1",
+  "performed_routes": "http://host:portname/api.sr/persons/{personIdentifier}/performedRoutes?page=1"
+}
+```
+
+##### Routes Created by Person
+
+`url`: `http://host:portname/api.sr/persons/{personIdentifier}/createdRoutes?page=1`
+
+```json
+"collection":[
+  {
+    "identifier": "long",
+    "location": "string",
+    "name": "string",  
+    "classification": "double",
+    "categories": ["string"],
+    "detailed_route": "http://host:port/api.sr/routes/{routeIdentifier}"
+  }
+]
+```
+
+##### Routes Performed by Person
+
+`url`: `http://host:portname/api.sr/persons/{personIdentifier}/performedRoutes?page=1`
+
+```json
+"collection":[
+  {
+    "identifier": "long",
+    "location": "string",
+    "name": "string",  
+    "classification": "double",
+    "categories": ["string"],
+    "detailed_route": "http://host:port/api.sr/routes/{routeIdentifier}"
+  }
+]
+```
+
+#### Detailed Route
+
+`url`: `http://host:port/api.sr/routes/{routeIdentifier}`
+
+```json
+{
+  "identifier": "long",
+  "location": "string",
+  "name": "string",
+  "description":"string",
+  "classification": "double",
+  "categories": ["sea", "desert", "etc"],
+  "duration":"long",
+  "date_created": "date",
+  "points": [
     {
-      "class": [ "info", "customer" ],
-      "rel": [ "http://x.io/rels/customer" ], 
-      "properties": { 
-        "customerId": "pj123",
-        "name": "Peter Joseph"
-      },
-      "links": [
-        { "rel": [ "self" ], "href": "http://api.x.io/customers/pj123" }
-      ]
+      "latitude":"double",
+      "longitude":"double"
     }
-  ],
-  "actions": [
-    {
-      "name": "add-item",
-      "title": "Add Item",
-      "method": "POST",
-      "href": "http://api.x.io/orders/42/items",
-      "type": "application/x-www-form-urlencoded",
-      "fields": [
-        { "name": "orderNumber", "type": "hidden", "value": "42" },
-        { "name": "productCode", "type": "text" },
-        { "name": "quantity", "type": "number" }
-      ]
-    }
-  ],
-  "links": [
-    { "rel": [ "self" ], "href": "http://api.x.io/orders/42" },
-    { "rel": [ "previous" ], "href": "http://api.x.io/orders/41" },
-    { "rel": [ "next" ], "href": "http://api.x.io/orders/43" }
   ]
 }
 ```
 
-#### Person
-```json
-{
-  "class": [ "person" ],
-  "properties": { 
-      "firstName": "firstName", 
-      "lastName": "lastName",
-      "email": "email@useremail.com"
-  },
-  "entities": [ //uri adressable resource
-    { 
-      "class": [ "createdRoutes", "collection" ], 
-      "rel": [ "http://x.io/rels/order-items" ], 
-      "href": "http://api.sr/persons/{id}/routes/created"
-    },
-    {
-      "class": [ "usedRoutes", "collection" ],
-      "rel": [ "http://x.io/rels/order-items" ], 
-      "href": "http://api.sr/persons/{id}/routes/created",      
-    }
-  ],
-  "actions": [
-    {
-      "name": "add-item",
-      "title": "Add Item",
-      "method": "POST",
-      "href": "http://api.x.io/orders/42/items",
-      "type": "application/x-www-form-urlencoded",
-      "fields": [
-        { "name": "orderNumber", "type": "hidden", "value": "42" },
-        { "name": "productCode", "type": "text" },
-        { "name": "quantity", "type": "number" }
-      ]
-    }
-  ],
-  "links": [
-    { "rel": [ "self" ], "href": "http://api.sr/persons/{id}" },
-  ]
-}
-```
+
+#### Post
+
+Used to create either a new user or new route resource.
+
+### Put
+
+Used to modify a route resource. User info is made available by google sign in so it is not updatable.
+
+### Delete
+
+Used to delete a route or user account resource.
+
+## Resources
+
+* [Person](#person)
+* [Route](#route)
+
+
+
+
 

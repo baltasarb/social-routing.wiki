@@ -6,6 +6,13 @@
     * [Route Storage](#route-storage)
     * [Route Searching](#route-searching)
     * [Project production](#project-production)
+* [Meeting 3, 22nd of March](#meeting-3,-22nd-of-march)
+    * [Hibernate and JPA](#hibernate-and-jpa)
+    * [ER Diagram](#er-diagram)
+    * [Hypermedia API](#hypermedia-api) 
+    * [Github Issues](#github-issues)
+    * [ToDO](#todo)
+* [Meeting 4, 29th of March](#meeting-4,-of-march)
 
 # Meeting 1, 8th of March
 
@@ -52,7 +59,7 @@
 # Meeting 3, 22nd of March
 
 ## Topics
-* [Hibernate and JPA](#hypernate-and-jpa)
+* [Hibernate and JPA](#hibernate-and-jpa)
 * [ER Diagram](#er-diagram)
 * [Hypermedia API](#hypermedia-api) 
 * [Github Issues](#github-issues)
@@ -85,3 +92,5 @@ Use at will but with caution, maximum 10 per week. Less than that desired.
 ## Topics
 * Swipe on route suggested (right to accept left to decline)
 * Screens (Search, Route Creation, User Profile, Live tracking)
+* person searching and profile viewing
+* shared input model (clientapp) and output model(server)
