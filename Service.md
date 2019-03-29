@@ -40,6 +40,7 @@ The API exposes the server functionality to the client application.
 * Exceptions
 * Http responses
 * Pagination
+* input model to  model conversion
 * Model to Output model conversion
 * SQL connection 
 * Tests

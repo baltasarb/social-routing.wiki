@@ -94,3 +94,6 @@ Use at will but with caution, maximum 10 per week. Less than that desired.
 * Screens (Search, Route Creation, User Profile, Live tracking)
 * person searching and profile viewing
 * shared input model (clientapp) and output model(server)
+* progress report
+* offline mode
+* Persistencia dos dados em room (cache)
