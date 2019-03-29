@@ -90,11 +90,53 @@ Use at will but with caution, maximum 10 per week. Less than that desired.
 # Meeting 4, 29th of March
 
 ## Topics
-* Swipe on route suggested (right to accept left to decline)
+* [Offline mode](#offline-mode)
+* [Jdbi](#jdbi)
+* [Route Creation](#route-creation)
+    * [Dynamic creation](#dynamic-creation)
+    * [Photographs on route](#photographs-on-route)
+    * [Points of interest](#points-of-interest)
+* [Progress Report](#progress-report) 
+* [Api](#api)
+
+### Offline Mode
+
+Most of the application will not require an internet connection. The routes should be loaded when there is a connection
+available but must be allowed to be used when offline. The routes should be saved in a persistent fashion (Room).
+Online mode is only required when searching or saving routes for later usage.
+
+### Jdbi
+
+The connection should be handled manually to avoid creation and destruction per database request. Ideally one request to the API requires one connection to handle all the database requests.
+
+### Route Creation
+* [Dynamic creation](#dynamic-creation)
+* [Photographs on route](#photographs-on-route)
+* [Points of interest](#points-of-interest)
+
+#### Dynamic creation
+A user should be able to create a route just by performing it, without having to indicate route points by hand.
+
+#### Photographs on a route
+The user should be able to take pictures while on a route and those pictures can appear when checking the route. Saving performed routes necessary?
+
+#### Points of interest
+A route can have points of interest added by hand by the user.
+
+### Progress Report
+Should be structured in the following way:
+* Report of the work already made with links to a detailed version presenting results of the work.
+* Analysis of the initial planning. Compare the completed goals with the planned ones.
+* Reasons for the deviation from the planned goals if any.
+* Replan the goals.
+* Risks of the new plan.
+
+### API
+To facilitate the creation of the API, a standardized structure will be used, in this case, `Siren`.
+
+
+# Meeting 5, 5th of April
+
 * Screens (Search, Route Creation, User Profile, Live tracking)
 * person searching and profile viewing
-* shared input model (clientapp) and output model(server)
-* progress report
-* offline mode
-* Persistencia dos dados em room (cache)
-* estrutura jdbi
+* shared input model (client app) and output model(server)
