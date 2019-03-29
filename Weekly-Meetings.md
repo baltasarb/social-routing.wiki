@@ -12,7 +12,7 @@
     * [Hypermedia API](#hypermedia-api) 
     * [Github Issues](#github-issues)
     * [ToDO](#todo)
-* [Meeting 4, 29th of March](#meeting-4,-of-march)
+* [Meeting 4, 29th of March](#meeting-4,-29th-of-march)
 
 # Meeting 1, 8th of March
 
@@ -97,3 +97,4 @@ Use at will but with caution, maximum 10 per week. Less than that desired.
 * progress report
 * offline mode
 * Persistencia dos dados em room (cache)
+* estrutura jdbi
