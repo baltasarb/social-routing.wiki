@@ -140,3 +140,7 @@ To facilitate the creation of the API, a standardized structure will be used, in
 * Screens (Search, Route Creation, User Profile, Live tracking)
 * person searching and profile viewing
 * shared input model (client app) and output model(server)
+* authentication and user structure
+* categoria
+* dbms serial, uuid on pks
+* dbms confirmation
