@@ -137,10 +137,37 @@ To facilitate the creation of the API, a standardized structure will be used, in
 
 # Meeting 5, 5th of April
 
+* Database 
+    * Category
+    * Json
+    * Serial identifiers
+* Authentication
+* Communication between Client and Server
+* Current development stage
+
+## Database
+
+### Category
+Should be an entity in the database, with an N to N relation with the table Routes. No subtypes required.
+
+### Json
+Can be string before inserting into the database, provides more control over the exact json.
+
+### Serial identifiers
+Can be serial primary keys.
+
+## Authentication
+Google authentication (id token). A table with authentications can exist in the database with a 1 to 1 relation with a user.
+
+## Communication between client and server
+Retrofit can be used, but type returned from the API(siren or not) should be considered.
+
+## Current development stage
+Minimalistic versions of search needs to be implemented. Report of the work done.
+
+
+
 * Screens (Search, Route Creation, User Profile, Live tracking)
 * person searching and profile viewing
 * shared input model (client app) and output model(server)
-* authentication and user structure
-* categoria
-* dbms serial, uuid on pks
-* dbms confirmation
+* https over http
