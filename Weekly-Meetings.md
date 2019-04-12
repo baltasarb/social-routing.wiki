@@ -166,8 +166,35 @@ Retrofit can be used, but type returned from the API(siren or not) should be con
 Minimalistic versions of search needs to be implemented. Report of the work done.
 
 
+# Meeting 6, 12th of April
+
+Next meeting is on the 18th of April at 11.00 a.m.
+
+* Service
+    * Exception handling
+    * Command object
+* Shared input model
+* HTTPS and HTTP
+
+## Service
+* Exception Handling
+* Command object
+
+### Exception handling
+The handling of exceptions can remain in a controller advice. The exception must be decoupled from the error response. The problem+json type of response should be used in some cases but might not be necessary in others: An internal server error (500) might not need to expose
+details of the error that occurred, in that case a less detailed response should be built.
+
+### Command object
+When a controller receives an input object (in the request's body) this object should be converted to a different type that is then passed to a service being called by the controller. The service must be responsible for building the domain object from this command object. It can be considered a DTO. Sometimes an input object will not have all the necessary information to build a domain object and as such, this intermediate command should provide enough information to make the conversion appropriately.
+
+## Shared input and output model
+The input model of the server and output model of the client application are equal. They could be shared, but with care. Considering factors like deployment of a new API version without the update of the output model of the application (non synchronized updates of the application and API).
+
+## HTTPS and HTTP
+To be considered at a later phase of the project.
+
+
+# Meeting 7, 18th of April
 
 * Screens (Search, Route Creation, User Profile, Live tracking)
 * person searching and profile viewing
-* shared input model (client app) and output model(server)
-* https over http

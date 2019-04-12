@@ -14,3 +14,5 @@
 * Pagination
 * Exceptions
 * Tests
+
+* boa pratica por construcao de resposta dentro de excepcao?
