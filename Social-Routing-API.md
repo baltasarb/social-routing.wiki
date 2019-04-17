@@ -109,9 +109,12 @@ Structure of an error response:
 ```
 
 #### Error types
-An response error contains a status code, a message and details.
+* [Unsupported media type](#unsupported-media-type)
 
-400 404 409 500 etc
+##### Unsupported media type
+Status : 415
+Reason: the current version of the API only allows requests with the `application/json` content type headers.
+
 
 #### Error instances
 
