@@ -9,17 +9,23 @@
 * Exception handling
 * Hypermedia
 * Unit tests
+* Exceptions
+* Http responses
+* Pagination
+* input model to  model conversion
+* Model to Output model conversion
+* SQL connection 
+* Tests
+* SQL queries on separated folder
 
 # Service Structure
 
 ![social-routing-service-structure](https://user-images.githubusercontent.com/14169943/54677824-9e9f5680-4afb-11e9-8f3f-ba33b34f23bc.PNG)
 
-
 # DBMS
 
 # ToDo
 * ER Diagram
-
 * Schema
 
 ## Schema
@@ -34,123 +40,10 @@ The @RestController annotation was introduced in Spring 4.0 to simplify the crea
 
 #  API
 
-The API exposes the server functionality to the client application. 
+Initially the API was to be built using the Json siren hypermedia but the private nature of the API and the fact that some siren functionalities do not fit the project's resource requirements this implementation was dropped in favor of a custom API design.
 
-* [Methods](#methods)
-* [Resources](#resources)
+The resource representation is fully custom and the errors follow the `problem+json` standard.
 
-## ToDo
-* Exceptions
-* Http responses
-* Pagination
-* input model to  model conversion
-* Model to Output model conversion
-* SQL connection 
-* Tests
-* SQL queries on separated folder
-
-## Methods
-
-* [Get](#get)
-* [Post](#post)
-* [Put](#put)
-* [Delete](#delete)
-
-### Get
-
-Used to retrieve a resource which contains a person, route or collection of routes.
-
-### Person
-
-`url`: `http://host:port/api.sr/persons/{personIdentifier}`
-
-
-```json
-{
-  "identifier": "string",
-  "rating" : "double",
-  "name": "string",
-  "created_routes": "http://host:portname/api.sr/persons/{personIdentifier}/createdRoutes?page=1",
-  "performed_routes": "http://host:portname/api.sr/persons/{personIdentifier}/performedRoutes?page=1"
-}
-```
-
-##### Routes Created by Person
-
-`url`: `http://host:portname/api.sr/persons/{personIdentifier}/createdRoutes?page=1`
-
-```json
-"collection":[
-  {
-    "identifier": "long",
-    "location": "string",
-    "name": "string",  
-    "classification": "double",
-    "categories": ["string"],
-    "detailed_route": "http://host:port/api.sr/routes/{routeIdentifier}"
-  }
-]
-```
-
-##### Routes Performed by Person
-
-`url`: `http://host:portname/api.sr/persons/{personIdentifier}/performedRoutes?page=1`
-
-```json
-"collection":[
-  {
-    "identifier": "long",
-    "location": "string",
-    "name": "string",  
-    "classification": "double",
-    "categories": ["string"],
-    "detailed_route": "http://host:port/api.sr/routes/{routeIdentifier}"
-  }
-]
-```
-
-#### Detailed Route
-
-`url`: `http://host:port/api.sr/routes/{routeIdentifier}`
-
-```json
-{
-  "identifier": "long",
-  "location": "string",
-  "name": "string",
-  "description":"string",
-  "classification": "double",
-  "categories": ["sea", "desert", "etc"],
-  "duration":"long",
-  "date_created": "date",
-  "points": [
-    {
-      "latitude":"double",
-      "longitude":"double"
-    }
-  ]
-}
-```
-
-
-#### Post
-
-Used to create either a new user or new route resource.
-
-### Put
-
-Used to modify a route resource. User info is made available by google sign in so it is not updatable.
-
-### Delete
-
-Used to delete a route or user account resource.
-
-## Resources
-
-* [Person](#person)
-* [Route](#route)
-
-
-
+More information about the API can be found [here](https://github.com/baltasarb/social-routing/wiki/Social-Routing-API).
 
 

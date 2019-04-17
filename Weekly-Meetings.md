@@ -193,7 +193,6 @@ The input model of the server and output model of the client application are equ
 ## HTTPS and HTTP
 To be considered at a later phase of the project.
 
-
 # Meeting 7, 18th of April
 
 * Screens (Search, Route Creation, User Profile, Live tracking)
