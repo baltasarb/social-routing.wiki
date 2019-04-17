@@ -6,6 +6,8 @@
 * [ToDO](#todo)
 
 # ToDo
+* categories in server
+
 * Exception handling
 * Hypermedia
 * Unit tests
