@@ -154,16 +154,28 @@ Requests that return a collection of resources will be paginated to a default va
 only with the social routing application
 
 ## Persons
-* [Get a single person](#get-a-single-person)
-* [Get a person's routes](#list-a-person's-created-routes)
-* [Create a person](#create-a-person)
-* [Update a person](#update-a-person)
-* [Delete a person](#delete-a-person)
+* [Get](#get)
+* [Create](#create)
+* [Update](#update)
+* [Delete](#delete)
+* [Get a person's routes](#get-a-person's-routes)
 
-### Get a single person
-URL: `http://api.sr/persons/:personId`.  
-Status: `200`.  
-Response:  
+### Get
+
+* [Request](#request)
+* [Response](#response)
+
+#### Request
+
+HTTP method: `GET`.  
+URL: `http://api.sr/persons/:personId`. 
+
+#### Response  
+
+Status: `200 Ok`.  
+
+##### Example: 
+
 ```json
 {
   "identifier" : 1,
@@ -174,22 +186,112 @@ Response:
 }
 ```
 
-### Create a person
-Status: 201.
-Response:
+### Create
+
+* [Request](#request)
+* [Response](#response)
+
+#### Request  
+
+* HTTP method: `POST`.  
+* URL: `http://api.sr/persons`.
+* [Headers](#headers)
+* [Input](#input)
+* [Example](#example)  
+
+##### Headers
+
+* Content-Type: `application/json`.
+
+##### Input
+
+| Name                 | Type      | Description                                                                                                                                                                                                                                                                     |
+| -------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `login`               | `string`  | **Required**. The login name of the person.                                                                                                                                                                                                                                       |
+| `email`        | `string`  | **Required**. The email of the person.                                                                                                                                                                                                                                          |
+
+##### Example
+
 ```json
 {
-
+  "login": "personLogin",
+  "email": "person@sr.com
 }
 ```
 
-### Get a person's created routes
+### Response  
+```
+Status: `201 Created`
+Location: http://api.sr/persons/:personId
+```
+
+### Update
+
+* [Request](#request)
+* [Response](#response)
+
+#### Request
+
+* HTTP method: `PUT`.  
+* URL: `http://api.sr/persons/:personId`.
+* [Headers](#headers)
+* [Input](#input)
+* [Example](#example)  
+
+##### Headers
+
+* Content-Type: `application/json`.
+
+##### Input
+
+| Name                 | Type      | Description                                                                                                                                                                                                                                                                     |
+| -------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `login`               | `string`  | **Required**. The login name of the person.                                                                                                                                                                                                                                       |
+| `email`        | `string`  | **Required**. The email of the person.                                                                                                                                                                                                                                          |
+##### Example
+
+```json
+{
+  "login": "personLogin",
+  "email": "person@sr.com
+}
+```
+
+#### Response
+
+Status: `200` when successful or `204` when no content is to be returned.  
+
+##### Example 
+
+```
+Status: `200 Ok`
+Location: http://api.sr/persons/:personId
+```
+
+### Delete
+
+#### Request
+
+HTTP method: `DELETE`.  
+URL: `http://api.sr/persons/:personId`.
+                                                                                                                                         |
+#### Response
+
+Status: `200` when successful or `204` when no content is to be returned.  
+
+### Get a person's routes
+
+#### Request
+
 URL: `http://api.sr/persons/:personId/routes`.  
-Status: `200`.  
+
+#### Response
+Status: `200 Ok`.  
 Link:  
 `<https://api.sr/persons/:personId/routes?page=2>; rel="next"`,  
 `<https://api.sr/persons/:personId/routes?page=5>; rel="last"`  
-Response:  
+
+##### Example
 
 ```json
 [
@@ -202,20 +304,28 @@ Response:
     "routeDetails" : "http://api.sr/routes/1"
   },
 ]
-
 ```
 
 ## Routes
-* [Get a single route](#get-a-single-route)
-* [Create a new route](#create-a-new-route)
-* [Update an existing route](#update-an-existing-route)
-* [Delete a route](#delete-a-route)
+* [Get](#get)
+* [Create](#create)
+* [Update](#update)
+* [Delete](#delete)
 * [Search](#search)
 
-### Get a single route
+### Get
+
+#### Request
+
+Http method: `GET`.
 URL: `http://api.sr/routes/:routeId`.  
-Status: `200`.  
-Response:  
+
+#### Response
+
+Status: `200 Ok`.  
+
+##### Example
+
 ```json
 {
   "identifier": 1,
@@ -231,19 +341,134 @@ Response:
       "longitude": 1.0
     }
   ],
-  "owner": "http://api.sr/persons/1"
+  "ownerIdentifier": "http://api.sr/persons/1"
 }
 ```
 
+### Create
 
+* [Request](#request)
+* [Response](#response)
+
+#### Request  
+
+* HTTP method: `POST`.  
+* URL: `http://api.sr/routes`.
+* [Headers](#headers)
+* [Input](#input)
+* [Example](#example)  
+
+##### Headers
+
+* Content-Type: `application/json`.
+
+##### Input
+
+| Name                 | Type      | Description                                                                                                                                                                                                                                                                     |
+| -------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `location`               | `string`  | **Required**. The route's location.                                                                                                                                                                                                                                       |
+| `name`        | `string`  | **Required**. The route's name.                                                                                                                                                                                                                                          |
+| `description`        | `string`  | **Required**. The route's description.                                                                                                                                                                                                                                          |
+| `points`        | `string`  | **Required**. The coordinates that compose the route.                                                                                                                                                                                                                                          |
+| `ownerId`        | `string`  | **Required**. The route's owner identifier.                                                                                                                                                                                                                                          |
+
+##### Example
+
+```json
+{
+    "location" : "Lisbon",
+    "name" : "route 1",
+    "description" : "description of route",
+    "points" : [
+      {
+        "latitude": 1.0,
+        "longitude": 2.0
+      }
+    ],
+    "ownerIdentifier": "1"
+}
+```
+
+### Response  
+```
+Status: `201 Created`
+Location: http://api.sr/persons/:personId
+```
+
+### Update
+
+* [Request](#request)
+* [Response](#response)
+
+#### Request  
+
+* HTTP method: `PUT`.  
+* URL: `http://api.sr/routes/:routeId`.
+* [Headers](#headers)
+* [Input](#input)
+* [Example](#example)  
+
+##### Headers
+
+* Content-Type: `application/json`.
+
+##### Input
+
+| Name                 | Type      | Description                                                                                                                                                                                                                                                                     |
+| -------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `location`               | `string`  | **Required**. The route's location.                                                                                                                                                                                                                                       |
+| `name`        | `string`  | **Required**. The route's name.                                                                                                                                                                                                                                          |
+| `description`        | `string`  | **Required**. The route's description.                                                                                                                                                                                                                                          |
+| `points`        | `array of point objects`  | **Required**. The coordinates that compose the route.                                                                                                                                                                                                                                          |
+| `ownerIdentifier`        | `string`  | **Required**. The route's owner identifier.                                                                                                                                                                                                                                          |
+| `rating`        | `double`  | **Required**. The route's owner identifier.                                                                                                                                                                                                                                          |
+| `duration`        | `integer`  | **Required**. The route's owner identifier.                                                                                                                                                                                                                                          |
+| `dateCreated`        | `string`  | **Required**. The route's owner identifier.                                                                                                                                                                                                                                          |
+##### Example
+
+```json
+{
+    "location" : "Lisbon",
+    "name" : "route 1",
+    "description" : "description of route",
+    "points" : [
+      {
+        "latitude": 1.0,
+        "longitude": 2.0
+      }
+    ],
+    "ownerIdentifier": "1",
+    "rating" : 1.0,
+    "duration" : 1000,
+    "dateCreated" : "todo check format"
+}
+```
+
+### Delete
+
+#### Request
+
+HTTP method: `DELETE`.  
+URL: `http://api.sr/routes/:routeId`.
+                                                                                                                                         |
+#### Response
+
+Status: `200` when successful or `204` when no content is to be returned.  
 
 ### Search
+
+#### Request
+Http method: `GET`.
 URL: `http://api.sr/routes`.  
+
+#### Response
+
 Status: `200`.  
 Link:  
 `<https://api.sr/persons/routes?page=2>; rel="next"`,  
 `<https://api.sr/persons/routes?page=5>; rel="last"`  
-Response:  
+
+##### Example
 
 ```json
 [
@@ -259,7 +484,7 @@ Response:
 
 ```
 
-Parameters:
+##### Parameters
 
 | Name        | Type     | Description                                                                            |
 | ----------- | -------- | -------------------------------------------------------------------------------------- |
