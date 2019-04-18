@@ -83,7 +83,8 @@ An error response follows the standard from RFC that can be found [here](https:/
 There are x type of errors that the API can respond with.
 
 Structure of an error response:
-```javascript
+
+```json
 "error": {
     "type": "(string) A URI reference [RFC3986] that identifies the
       problem type.  This specification encourages that, when
@@ -154,6 +155,7 @@ only with the social routing application
 
 ## Persons
 * [Get a single person](#get-a-single-person)
+* [Get a person's routes](#list-a-person's-created-routes)
 * [Create a person](#create-a-person)
 * [Update a person](#update-a-person)
 * [Delete a person](#delete-a-person)
@@ -181,12 +183,33 @@ Response:
 }
 ```
 
+### Get a person's created routes
+URL: `http://api.sr/persons/:personId/routes`.  
+Status: `200`.  
+Link:  
+`<https://api.sr/persons/:personId/routes?page=2>; rel="next"`,  
+`<https://api.sr/persons/:personId/routes?page=5>; rel="last"`  
+Response:  
+
+```json
+[
+  {
+    "identifier": 1,
+    "name": "route",
+    "description": "route description",
+    "rating": 1.0,
+    "owner": "http://api.sr/persons/1",
+    "routeDetails" : "http://api.sr/routes/1"
+  },
+]
+
+```
+
 ## Routes
 * [Get a single route](#get-a-single-route)
 * [Create a new route](#create-a-new-route)
 * [Update an existing route](#update-an-existing-route)
 * [Delete a route](#delete-a-route)
-* [Get a person's created routes](#list-a-person's-created-routes)
 * [Search](#search)
 
 ### Get a single route
@@ -196,6 +219,7 @@ Response:
 ```json
 {
   "identifier": 1,
+  "location": "Lisbon",
   "name": "route",
   "description": "route description",
   "rating": 1.0,
@@ -207,12 +231,37 @@ Response:
       "longitude": 1.0
     }
   ],
-  "personIdentifier": 1
+  "owner": "http://api.sr/persons/1"
 }
 ```
 
 
-### Get a person's created routes
 
 ### Search
+URL: `http://api.sr/routes`.  
+Status: `200`.  
+Link:  
+`<https://api.sr/persons/routes?page=2>; rel="next"`,  
+`<https://api.sr/persons/routes?page=5>; rel="last"`  
+Response:  
 
+```json
+[
+  {
+    "identifier": 1,
+    "name": "route",
+    "description": "route description",
+    "rating": 1.0,
+    "owner": "http://api.sr/persons/1",
+    "routeDetails" : "http://api.sr/routes/1"
+  },
+]
+
+```
+
+Parameters:
+
+| Name        | Type     | Description                                                                            |
+| ----------- | -------- | -------------------------------------------------------------------------------------- |
+| `location`  | `string` | The desired location. Optional.                                                        |
+| `category`  | `string` | Can be many of `Sea`, `Nature`, `Urban`, `Garden`, `Culture`, `Sports`. Optional.      |
