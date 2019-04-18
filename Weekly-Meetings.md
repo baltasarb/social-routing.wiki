@@ -199,3 +199,5 @@ To be considered at a later phase of the project.
 * person searching and profile viewing
 * should post return created object?
 * should created routes be in /person/routes or /routes/{personId}
+* exception fields
+* mappers / converters

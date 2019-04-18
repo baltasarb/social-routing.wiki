@@ -83,7 +83,7 @@ An error response follows the standard from RFC that can be found [here](https:/
 There are x type of errors that the API can respond with.
 
 Structure of an error response:
-```json
+```javascript
 "error": {
     "type": "(string) A URI reference [RFC3986] that identifies the
       problem type.  This specification encourages that, when
@@ -112,7 +112,7 @@ Structure of an error response:
 * [Unsupported media type](#unsupported-media-type)
 
 ##### Unsupported media type
-Status : 415
+Status : 415  
 Reason: the current version of the API only allows requests with the `application/json` content type headers.
 
 
@@ -159,7 +159,27 @@ only with the social routing application
 * [Delete a person](#delete-a-person)
 
 ### Get a single person
-`url`:
+URL: `http://api.sr/persons/:personId`.  
+Status: `200`.  
+Response:  
+```json
+{
+  "identifier" : 1,
+  "login" : "person",
+  "email" : "person@sr.com",
+  "rating" : 1.0,
+  "routes" : "http://api.sr/persons/1/routes"
+}
+```
+
+### Create a person
+Status: 201.
+Response:
+```json
+{
+
+}
+```
 
 ## Routes
 * [Get a single route](#get-a-single-route)
@@ -170,6 +190,27 @@ only with the social routing application
 * [Search](#search)
 
 ### Get a single route
+URL: `http://api.sr/routes/:routeId`.  
+Status: `200`.  
+Response:  
+```json
+{
+  "identifier": 1,
+  "name": "route",
+  "description": "route description",
+  "rating": 1.0,
+  "duration": 1000, //seconds
+  "dateCreated": "todo see format",
+  "points":[
+    {
+      "latitude": 0.0,
+      "longitude": 1.0
+    }
+  ],
+  "personIdentifier": 1
+}
+```
+
 
 ### Get a person's created routes
 
