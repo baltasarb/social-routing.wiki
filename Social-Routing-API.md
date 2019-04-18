@@ -22,25 +22,23 @@ This page describes the Social Routing service API functionalities and specifica
     * <details>  
         <summary>Details.</summary>  
 
-        * [Get a single person](#get-a-single-person)
-        * [Create a person](#create-a-person)
-        * [Update a person](#update-a-person)
-        * [Delete a person](#delete-a-person)
+      * [Get Person](#get-person)
+      * [Create Person](#create-person)
+      * [Update Person](#update-person)
+      * [Delete Person](#delete-person)
+      * [Get a person's routes](#get-a-person's-routes)
     </details> 
 
 * [Route](#route)
     * <details>  
             <summary>Details.</summary>  
 
-        * [Get a single route](#get-a-single-route)
-        * [Create a new route](#create-a-new-route)
-        * [Update an existing route](#update-an-existing-route)
-        * [Delete a route](#delete-a-route)
-        * [Get a person's created routes](#list-a-person's-created-routes)
-        * [Update a person's created routes](#update-a-person's-created-routes)
-        * [Search](#search)
+      * [Get Route](#get-route)
+      * [Create Route](#create-route)
+      * [Update Route](#update-route)
+      * [Delete Route](#delete-route)
+      * [Search](#search)
     </details> 
-
 
 ## Overview
 * [Schema](#schema)
@@ -154,16 +152,13 @@ Requests that return a collection of resources will be paginated to a default va
 only with the social routing application
 
 ## Persons
-* [Get](#get)
-* [Create](#create)
-* [Update](#update)
-* [Delete](#delete)
+* [Get Person](#get-person)
+* [Create Person](#create-person)
+* [Update Person](#update-person)
+* [Delete Person](#delete-person)
 * [Get a person's routes](#get-a-person's-routes)
 
-### Get
-
-* [Request](#request)
-* [Response](#response)
+### Get Person
 
 #### Request
 
@@ -182,11 +177,11 @@ Status: `200 Ok`.
   "login" : "person",
   "email" : "person@sr.com",
   "rating" : 1.0,
-  "routes" : "http://api.sr/persons/1/routes"
+  "routesUrl" : "http://api.sr/persons/1/routes"
 }
 ```
 
-### Create
+### Create Person
 
 * [Request](#request)
 * [Response](#response)
@@ -225,7 +220,7 @@ Status: `201 Created`
 Location: http://api.sr/persons/:personId
 ```
 
-### Update
+### Update Person
 
 * [Request](#request)
 * [Response](#response)
@@ -268,7 +263,7 @@ Status: `200 Ok`
 Location: http://api.sr/persons/:personId
 ```
 
-### Delete
+### Delete Person
 
 #### Request
 
@@ -300,20 +295,20 @@ Link:
     "name": "route",
     "description": "route description",
     "rating": 1.0,
-    "owner": "http://api.sr/persons/1",
-    "routeDetails" : "http://api.sr/routes/1"
+    "ownerUrl": "http://api.sr/persons/1",
+    "route_url" : "http://api.sr/routes/1"
   },
 ]
 ```
 
 ## Routes
-* [Get](#get)
-* [Create](#create)
-* [Update](#update)
-* [Delete](#delete)
+* [Get Route](#get-route)
+* [Create Route](#create-route)
+* [Update Route](#update-route)
+* [Delete Route](#delete-route)
 * [Search](#search)
 
-### Get
+### Get Route
 
 #### Request
 
@@ -333,7 +328,7 @@ Status: `200 Ok`.
   "name": "route",
   "description": "route description",
   "rating": 1.0,
-  "duration": 1000, //seconds
+  "duration": 1000,
   "dateCreated": "todo see format",
   "points":[
     {
@@ -341,22 +336,16 @@ Status: `200 Ok`.
       "longitude": 1.0
     }
   ],
-  "ownerIdentifier": "http://api.sr/persons/1"
+  "ownerUrl": "http://api.sr/persons/1"
 }
 ```
 
-### Create
-
-* [Request](#request)
-* [Response](#response)
+### Create Route
 
 #### Request  
 
 * HTTP method: `POST`.  
 * URL: `http://api.sr/routes`.
-* [Headers](#headers)
-* [Input](#input)
-* [Example](#example)  
 
 ##### Headers
 
@@ -370,7 +359,7 @@ Status: `200 Ok`.
 | `name`        | `string`  | **Required**. The route's name.                                                                                                                                                                                                                                          |
 | `description`        | `string`  | **Required**. The route's description.                                                                                                                                                                                                                                          |
 | `points`        | `string`  | **Required**. The coordinates that compose the route.                                                                                                                                                                                                                                          |
-| `ownerIdentifier`        | `string`  | **Required**. The route's owner identifier.                                                                                                                                                                                                                                          |
+| `ownerUrl`        | `string`  | **Required**. URL to the route owner.                                                                                                                                                                                                                                          |
 
 ##### Example
 
@@ -395,18 +384,12 @@ Status: `201 Created`
 Location: http://api.sr/persons/:personId
 ```
 
-### Update
-
-* [Request](#request)
-* [Response](#response)
+### Update Route
 
 #### Request  
 
 * HTTP method: `PUT`.  
 * URL: `http://api.sr/routes/:routeId`.
-* [Headers](#headers)
-* [Input](#input)
-* [Example](#example)  
 
 ##### Headers
 
@@ -420,7 +403,7 @@ Location: http://api.sr/persons/:personId
 | `name`        | `string`  | **Required**. The route's name.                                                                                                                                                                                                                                          |
 | `description`        | `string`  | **Required**. The route's description.                                                                                                                                                                                                                                          |
 | `points`        | `array of point objects`  | **Required**. The coordinates that compose the route.                                                                                                                                                                                                                                          |
-| `ownerIdentifier`        | `string`  | **Required**. The route's owner identifier.                                                                                                                                                                                                                                          |
+| `ownerUrl`        | `string`  | **Required**. URL to the route owner.                                                                                                                                                                                                                                          |
 | `rating`        | `double`  | **Required**. The route's rating.                                                                                                                                                                                                                                          |
 | `duration`        | `integer`  | **Required**. The route's duration in seconds.                                                                                                                                                                                                                                          |
 | `dateCreated`        | `string`  | **Required**. The route's data of creation, with format `TODO`.                                                                                                                                                                                                                                          |
@@ -444,7 +427,7 @@ Location: http://api.sr/persons/:personId
 }
 ```
 
-### Delete
+### Delete Route
 
 #### Request
 
@@ -477,8 +460,8 @@ Link:
     "name": "route",
     "description": "route description",
     "rating": 1.0,
-    "owner": "http://api.sr/persons/1",
-    "routeDetails" : "http://api.sr/routes/1"
+    "ownerUrl": "http://api.sr/persons/1",
+    "route_url" : "http://api.sr/routes/1"
   },
 ]
 
