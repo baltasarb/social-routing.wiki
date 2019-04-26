@@ -79,6 +79,11 @@ To make the Google Play services APIs available to an app:
 * Ensure that a top-level build.gradle contains a reference to the `google()` repo or to `maven { url "https://maven.google.com" }`.
 * Save the changes, and click <b>Sync Project with Gradle Files</b> in the toolbar.
 
+### Ensure Devices have the Google Play services APK
+Because each app uses Google Play services differently, it's up to you decide the appropriate place in your app to verify the Google Play services version. For example, if Google Play services is required for your app at all times, you might want to do it when your app first launches. On the other hand, if Google Play services is an optional part of your app, you can check the version only once the user navigates to that portion of your app.  
+
+Another approach is to use the `isGooglePlayServicesAvailable()` method. You get a reference to the singleton object that provides this method using `GoogleApiAvailability.getInstance()`. You might call this method in the `onResume()` method of the main activity. If the result code is `SUCCESS`, then the Google Play services APK is up-to-date and you can continue to make a connection. If, however, the result code is `SERVICE_MISSING`, `SERVICE_VERSION_UPDATE_REQUIRED`, or `SERVICE_DISABLED`, then the user needs to install an update. In this case, call the `getErrorDialog()` method and pass it the result error code. The method returns a `Dialog` you should show, which provides an appropriate message about the error and provides an action that takes the user to Google Play Store to install the update.
+
 ### Get a Google Maps API Key
 The application needs an API key to access the Google Maps servers. The type of key needed is an API key with restriction for Android apps. The key is free. You can use it with any applications that call the Maps SDK for Android, and it supports an unlimited number of users.
 
@@ -93,3 +98,20 @@ Choose one of the following ways to get your API key from Android Studio:
     2) Go to the [Google Cloud Platform Console](https://console.cloud.google.com/?_ga=2.256892419.969238882.1552744479-2121926796.1552335927&pli=1) in your browser.
     3) Use the copied credentials to add the app to an existing API key or to create a new API key.
 * <b>The full process for getting an API key</b>:  If neither of the above options works for your situation, follow the [complete process](https://developers.google.com/maps/documentation/android-sdk/signup).
+
+### Addition of API Key to app
+Steps to include the API Key in application's manifest, contained in the file `AndroidManifest.xml`.  
+1) In AndroidManifest.xml, add the following element as a child of the `<application>` element, by inserting it just before the closing `</application>` tag:
+```xml
+<meta-data
+    android:name="com.google.android.geo.API_KEY"
+    android:value="YOUR_API_KEY"/>
+```
+2) Save `AndroidManifest.xml` and re-build the application.
+
+### Connection to the network
+In order to perform network operations in your application, your manifest must include the following permissions:
+```xml
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+```
