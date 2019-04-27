@@ -195,9 +195,18 @@ To be considered at a later phase of the project.
 
 # Meeting 7, 18th of April
 
+Next meeting is on the 26th of April at 4.00 p.m.
+
 * Screens (Search, Route Creation, User Profile, Live tracking)
 * person searching and profile viewing
 * should post return created object?
 * should created routes be in /person/routes or /routes/{personId}
 * exception fields
 * mappers / converters
+
+# Meeting 8, 26th of April
+
+* Progress Report
+    * Project Structure
+    * Progress
+    * Objectives
