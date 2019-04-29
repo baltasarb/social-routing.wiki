@@ -15,7 +15,20 @@ Persistence is ideal for the following reasons:
 To start, consider the following diagram, which shows how all the modules should interact with one another after designing the app:
 ![alt text](https://developer.android.com/topic/libraries/architecture/images/final-architecture.png)  
 Each component depends only on the component one level below it. For example, activities and fragments depend only on a view model. The repository is the only class that depends on multiple other classes; in this example, the repository depends on a persistent data model and a remote backend data source. This design creates a consistent and pleasant user experience. Regardless of whether the user comes back to the app several minutes after they've last closed it or several days later, they instantly see a user's information that the app persists locally.
- 
+
+### Design and Implementation
+The Client can be divided in four blocks `Activities/Fragments`, `ViewModels`, `Repository` and `Remote Data Source`. This division was made following some principle like: separation of concerns, where each module has is own concern and objective and the principle where models are components that are responsible for handling the data for an app and they are independent from de `View` objects and app components, so they are unaffected by the app's lifecycle and the associated concerns. 
+
+<!-- image -->
+
+The `Activities/Fragments` are responsible for the view in the client, where the user can interact with and make action.
+
+The `ViewModels` object provides the data for a specific UI component, such as a fragment or activity, and contains data-handling business logic to communicate with the model. For example, the ViewModel can call other components to load the data, and it can forward user requests to modify the data. The ViewModel doesn't know about UI components, so it isn't affected by configuration changes, such as recreating an activity when rotating the device. 
+
+The `Repository` module handle data operations. They provide a clean API so that the rest of the app can retrieve this data easily. They know where to get the data from and what API calls to make when data is updated. Can be considered repositories to be mediators between different data sources, such as persistent models, web services, and caches.  
+
+`Remote Data Source` is the module that has the objective of communicating with the API, to obtain and update some data in the client.
+
 ### Build the user interface
 The UI consists of multiple activities files like `RouteCreationActivity`, `RouteSearchActivity` and `UserProfileActivity`, the corresponding layout files are `activity_route_creation.xml`, `activity_route_search.xml` (imports `content_user_profile.xml`)  and `activity_user_profile.xml`.  
 To drive the UI, our data model needs to hold the following data elements:

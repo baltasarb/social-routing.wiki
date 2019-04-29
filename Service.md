@@ -3,22 +3,6 @@
 * [DBMS](#dbms)
 * [Server](#server)
 * [API](#api)
-* [ToDO](#todo)
-
-# ToDo
-* categories in server
-
-* Exception handling
-* Hypermedia
-* Unit tests
-* Exceptions
-* Http responses
-* Pagination
-* input model to  model conversion
-* Model to Output model conversion
-* SQL connection 
-* Tests
-* SQL queries on separated folder
 
 # Service Structure
 
@@ -38,8 +22,17 @@ The main schema is `SocialRouting`.
 
 ### RestController and Controller
 
-The @RestController annotation was introduced in Spring 4.0 to simplify the creation of RESTful web services. It’s a convenience annotation that combines @Controller and @ResponseBody – which eliminates the need to annotate every request handling method of the controller class with the @ResponseBody annotation.
+# Jdbi
 
+
+Initially the chosen technologies to handle the database communication were hibernate and jpa from spring data. Due to the lack of customization capabilities of sql queries this has been changed to the jdbi library, tat works on top of the jdbc driver.
+
+This library allows for custom queries and allows for connection management.
+
+# Modules Used
+* jdbi
+* jdbi3-kotlin
+* jdbi3-postgres
 #  API
 
 Initially the API was to be built using the Json siren hypermedia but the private nature of the API and the fact that some siren functionalities do not fit the project's resource requirements this implementation was dropped in favor of a custom API design.
