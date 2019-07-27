@@ -229,12 +229,12 @@ Reason: The request was made without specifying at least one category.
 
 ### HTTP Verbs
 
-| Verb     | Description                                                                                                                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `GET`    | Used for retrieving resources.                                                                                                                                                                                                                                                                               |
-| `POST`   | Used for creating resources.                                                                                                                                                                                                                                                                                 |
-| `PUT`    | Used for replacing resources.                                                                                                                                                                |
-| `DELETE` | Used for deleting resources.                                                                                                                                                                                                                                                                                 |
+| Verb     | Description|
+| ------------------------------------------------ | -------------------------------------------------- |
+| `GET`    | Used for retrieving resources.|
+| `POST`   | Used for creating resources.|
+| `PUT`    | Used for replacing resources.|
+| `DELETE` | Used for deleting resources.|
 
 #### GET Example
 Used to retrieve a resource, an example GET request is the following:
