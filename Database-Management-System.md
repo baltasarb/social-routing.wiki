@@ -1,6 +1,6 @@
 ## Table of Contents
-* Conceptual Model
-* Physical Model
+* [Conceptual Model](#conceptual-model)
+* [Physical Model](#physical-model)
 
 ## Conceptual Model
 
@@ -64,10 +64,3 @@ A point of interest is a pair of geographic coordinates (latitude and longitude)
 
 ### Image
 The table image contains a single ﬁeld which is it’s primary key, a reference. This is the image’s unique identiﬁer in the google platform.
-
-| Verb     | Description|
-| ------------------------------------------------ | -------------------------------------------------- |
-| `GET`    | Used for retrieving resources.|
-| `POST`   | Used for creating resources.|
-| `PUT`    | Used for replacing resources.|
-| `DELETE` | Used for deleting resources.|

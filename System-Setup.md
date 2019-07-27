@@ -13,10 +13,9 @@ The chosen DBMS was `PostgreSQL` due to the possibility of distance and route ca
 
 * Once the installation completes, the following components should be installed using the `Stack Builder`:
     * Database Drivers:
-        * pgJDBC v42.2.2-1 (`note: might not be necessary`)
-        * psql ODBC v10.02.0000-1
+        * pgJDBC v42.2.2-1 
     * Spatial Extensions: 
-        * PostGIS 2.5 Bundle for PostgreSQL 11 (64 bit) v2.5.1 (`note: might not be necessary`)
+        * PostGIS 2.5 Bundle for PostgreSQL 11 (64 bit) v2.5.1 
 * Launch the application pgAdmin to use PostgreSQL.
 
 ### pgAdmin
@@ -40,8 +39,6 @@ The chosen DBMS was `PostgreSQL` due to the possibility of distance and route ca
 The technologies used in the service of the system structure are:
     * Java Spring 
         * JPA (Java Persistent Application)
-        * H2 (Java SQL Database)
-        * Web (Servlet Web Application with Spring MVC and Tomcat)
 
 To create a project with this configuration go the [Spring Initializr](social-routing) site and as dependencies add each one the components (JPA, H, Web).
 
